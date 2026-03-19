@@ -1,0 +1,676 @@
+    <!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael Verio Priambada</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0fdf4;
+            /* Light green background */
+            scroll-behavior: smooth;
+        }
+
+        .blob-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23BBF7D0' d='M44.7,-76.4C58.3,-69.2,70.1,-57.4,80,-43.5C89.9,-29.6,97.9,-13.6,96.5,1.7C95.1,17,84.3,31.6,72.6,44.2C60.9,56.8,48.3,67.4,33.9,73.8C19.5,80.2,3.3,82.4,-12.3,80.2C-27.9,78,-42.9,71.4,-55.8,61.4C-68.7,51.4,-79.5,38.1,-84.8,22.8C-90.1,7.5,-89.9,-9.8,-83.4,-24.4C-76.9,-39,-64,-50.9,-50.3,-58.4C-36.6,-65.9,-22.1,-69,-6.4,-61.2C9.3,-53.4,28.7,-34.7,44.7,-76.4Z' transform='translate(100 100)' /%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center right;
+            background-size: contain;
+        }
+
+        .tab-active {
+            background-color: #22c55e;
+            color: white;
+            border-color: #16a34a;
+        }
+
+        .tab-inactive {
+            background-color: #f3f4f6;
+            color: #4b5563;
+        }
+
+        /* Bounce animation for icons */
+        .animate-bounce-slow {
+            animation: bounce 3s infinite;
+        }
+    </style>
+</head>
+
+<body class="text-gray-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-green-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="medal" class="text-green-500 w-8 h-8"></i>
+                    <span class="font-extrabold text-xl text-green-700">Pembelajaran PJOK Fase A</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#cp" class="text-sm font-semibold text-gray-600 hover:text-green-600 transition">Capaian
+                        (CP)</a>
+                    <a href="#tp" class="text-sm font-semibold text-gray-600 hover:text-green-600 transition">Tujuan
+                        (TP)</a>
+                    <a href="#atp" class="text-sm font-semibold text-gray-600 hover:text-green-600 transition">Alur
+                        (ATP)</a>
+                    <a href="#kegiatan"
+                        class="text-sm font-semibold text-gray-600 hover:text-green-600 transition">Kegiatan Bermain</a>
+                    <a href="#media" class="text-sm font-semibold text-gray-600 hover:text-green-600 transition">Alat &
+                        Media</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-green-50 to-emerald-100 py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0 blob-bg">
+                <span
+                    class="inline-block py-1 px-3 rounded-full bg-green-200 text-green-800 text-xs font-bold tracking-wider mb-4">KURIKULUM
+                    MERDEKA - FASE A</span>
+                <h1 class="text-4xl md:text-5xl font-black text-gray-900 leading-tight mb-4">
+                    Petualangan <span class="text-green-600">Gerak Dasar</span> Lokomotor
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 font-medium">
+                    Panduan interaktif pembelajaran PJOK yang menyenangkan. Fokus pada lari, lompat, dan nilai Profil
+                    Pelajar Pancasila!
+                </p>
+                <a href="#cp"
+                    class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-bold rounded-full text-white bg-green-600 hover:bg-green-700 shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                    Mulai Eksplorasi
+                    <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                </a>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <!-- Hero SVG Illustration -->
+                <svg width="100%" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ground -->
+                    <rect x="0" y="220" width="400" height="80" fill="#86efac" />
+                    <!-- Cloud -->
+                    <path
+                        d="M90 70C90 58.9543 98.9543 50 110 50C116.892 50 122.969 53.4839 126.602 58.7461C129.539 55.2039 133.992 53 139 53C148.941 53 157 61.0589 157 71C157 71.3934 156.987 71.7838 156.962 72.1706C163.766 73.8829 169 80.0384 169 87.5C169 96.6127 161.613 104 152.5 104H90C80.6112 104 73 96.3888 73 87C73 77.6112 80.6112 70 90 70Z"
+                        fill="#ffffff" opacity="0.8" />
+                    <path
+                        d="M300 100C300 92.268 306.268 86 314 86C318.825 86 323.078 88.4387 325.621 92.1223C327.677 89.6427 330.794 88.1 334.3 88.1C341.259 88.1 346.9 93.7412 346.9 100.7C346.9 100.975 346.891 101.249 346.874 101.52C351.636 102.718 355.3 107.027 355.3 112.25C355.3 118.631 350.131 123.8 343.75 123.8H300C293.427 123.8 288.1 118.473 288.1 111.9C288.1 105.327 293.427 100 300 100Z"
+                        fill="#ffffff" opacity="0.6" />
+
+                    <!-- Obstacle Cone -->
+                    <path d="M190 220L210 160L230 220H190Z" fill="#f97316" />
+                    <rect x="185" y="215" width="50" height="5" fill="#ea580c" />
+                    <path d="M196.6 200H223.4L220 190H200L196.6 200Z" fill="#ffffff" />
+
+                    <!-- Jumping Kid -->
+                    <!-- Head -->
+                    <circle cx="150" cy="110" r="18" fill="#fcd34d" />
+                    <!-- Body -->
+                    <path d="M150 128V160" stroke="#3b82f6" stroke-width="12" stroke-linecap="round" />
+                    <!-- Arms -->
+                    <path d="M150 135L120 120" stroke="#3b82f6" stroke-width="8" stroke-linecap="round" />
+                    <path d="M150 135L180 125" stroke="#3b82f6" stroke-width="8" stroke-linecap="round" />
+                    <!-- Legs (Jumping) -->
+                    <path d="M150 160L130 190" stroke="#3b82f6" stroke-width="10" stroke-linecap="round" />
+                    <path d="M150 160L180 180" stroke="#3b82f6" stroke-width="10" stroke-linecap="round" />
+
+                    <!-- Package in hand -->
+                    <rect x="175" y="110" width="10" height="25" fill="#8b5cf6" transform="rotate(30 175 110)" />
+
+                    <!-- Motion lines -->
+                    <path d="M110 150L80 160" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"
+                        stroke-dasharray="5 5" />
+                    <path d="M100 180L60 190" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"
+                        stroke-dasharray="5 5" />
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section A: CP -->
+    <section id="cp" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-black text-gray-900">A. Analisis Capaian Pembelajaran (CP)</h2>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto font-medium">
+                    Fokus utama PJOK Fase A adalah pengenalan dan eksplorasi gerak dasar yang diintegrasikan dengan
+                    Profil Pelajar Pancasila (Mandiri, Gotong Royong, Bernalar Kritis).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div
+                    class="bg-blue-50 rounded-2xl p-6 border border-blue-100 hover:shadow-xl transition-shadow relative overflow-hidden group">
+                    <div
+                        class="absolute -right-6 -top-6 text-blue-100 opacity-50 group-hover:scale-110 transition-transform">
+                        <i data-lucide="activity" class="w-32 h-32"></i>
+                    </div>
+                    <div class="bg-blue-500 w-12 h-12 rounded-full flex items-center justify-center mb-4 relative z-10">
+                        <i data-lucide="footprints" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 relative z-10">Keterampilan Gerak</h3>
+                    <p class="text-gray-600 relative z-10 text-sm">
+                        Mempraktikkan variasi pola gerak dasar lokomotor (lari & lompat) secara mandiri/berkelompok di
+                        lapangan terbuka dengan menyenangkan.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="bg-yellow-50 rounded-2xl p-6 border border-yellow-100 hover:shadow-xl transition-shadow relative overflow-hidden group">
+                    <div
+                        class="absolute -right-6 -top-6 text-yellow-100 opacity-50 group-hover:scale-110 transition-transform">
+                        <i data-lucide="brain" class="w-32 h-32"></i>
+                    </div>
+                    <div
+                        class="bg-yellow-500 w-12 h-12 rounded-full flex items-center justify-center mb-4 relative z-10">
+                        <i data-lucide="lightbulb" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 relative z-10">Pengetahuan Gerak</h3>
+                    <p class="text-gray-600 relative z-10 text-sm">
+                        Memahami instruksi, mengenali ruang gerak, dan tahu kapan harus berlari cepat atau melompat
+                        dengan seimbang.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="bg-purple-50 rounded-2xl p-6 border border-purple-100 hover:shadow-xl transition-shadow relative overflow-hidden group">
+                    <div
+                        class="absolute -right-6 -top-6 text-purple-100 opacity-50 group-hover:scale-110 transition-transform">
+                        <i data-lucide="heart" class="w-32 h-32"></i>
+                    </div>
+                    <div
+                        class="bg-purple-500 w-12 h-12 rounded-full flex items-center justify-center mb-4 relative z-10">
+                        <i data-lucide="users" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 relative z-10">Pengembangan Karakter</h3>
+                    <p class="text-gray-600 relative z-10 text-sm">
+                        Menunjukkan kemandirian, fokus pada tugas, dan mematuhi aturan keselamatan saat bergerak bersama
+                        teman.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section B: TP -->
+    <section id="tp" class="py-16 bg-gray-50 border-t border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/3">
+                    <h2 class="text-3xl font-black text-gray-900 mb-4">B. Tujuan Pembelajaran (TP)</h2>
+                    <p class="text-gray-600 mb-6">Rumusan TP memuat dua komponen utama: <span
+                            class="font-bold text-blue-600">Kompetensi</span> dan <span
+                            class="font-bold text-green-600">Lingkup Materi</span>.</p>
+                    <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-center space-x-4">
+                        <i data-lucide="target" class="text-red-500 w-10 h-10 animate-pulse"></i>
+                        <p class="text-sm font-semibold text-gray-700">Terdapat 3 Tujuan Pembelajaran Utama pada materi
+                            ini.</p>
+                    </div>
+                </div>
+                <div class="md:w-2/3 space-y-4">
+                    <!-- TP 1 -->
+                    <div
+                        class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-green-500 hover:shadow-md transition-shadow">
+                        <div class="flex items-start">
+                            <span class="bg-green-100 text-green-800 font-bold px-3 py-1 rounded-lg mr-4 mt-1">TP
+                                1</span>
+                            <p class="text-gray-700 leading-relaxed">
+                                Peserta didik <span class="text-blue-600 font-bold">mampu mempraktikkan</span>
+                                (Kompetensi)
+                                <span class="text-green-600 font-bold">kombinasi gerak lari cepat dan lompat melewati
+                                    rintangan dasar dengan tolakan dua kaki</span>
+                                (Lingkup Materi) secara percaya diri.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- TP 2 -->
+                    <div
+                        class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-yellow-500 hover:shadow-md transition-shadow">
+                        <div class="flex items-start">
+                            <span class="bg-yellow-100 text-yellow-800 font-bold px-3 py-1 rounded-lg mr-4 mt-1">TP
+                                2</span>
+                            <p class="text-gray-700 leading-relaxed">
+                                Peserta didik <span class="text-blue-600 font-bold">mampu melakukan</span> (Kompetensi)
+                                <span class="text-green-600 font-bold">gerak lompat terarah dari satu titik ke titik
+                                    lain dan mendarat dengan keseimbangan tubuh yang baik</span>
+                                (Lingkup Materi).
+                            </p>
+                        </div>
+                    </div>
+                    <!-- TP 3 -->
+                    <div
+                        class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-purple-500 hover:shadow-md transition-shadow">
+                        <div class="flex items-start">
+                            <span class="bg-purple-100 text-purple-800 font-bold px-3 py-1 rounded-lg mr-4 mt-1">TP
+                                3</span>
+                            <p class="text-gray-700 leading-relaxed">
+                                Peserta didik <span class="text-blue-600 font-bold">mampu mengikuti</span> instruksi
+                                guru dengan cepat dan menjaga keselamatan diri serta teman
+                                <span class="text-gray-500 italic">(Kompetensi & Lingkup Materi)</span> selama
+                                beraktivitas di lapangan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section C: ATP -->
+    <section id="atp" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-black text-gray-900 mb-4">C. Alur Tujuan Pembelajaran (ATP)</h2>
+            <p class="text-gray-600 mb-12">Disusun secara sistematis dan logis dari gerakan sederhana menuju kombinasi
+                gerak yang kompleks.</p>
+
+            <div class="relative wrap overflow-hidden p-4 h-full">
+                <div class="border-2-2 absolute border-opacity-20 border-gray-700 h-full border" style="left: 50%;">
+                </div>
+
+                <!-- Step 1 -->
+                <div class="mb-8 flex justify-between items-center w-full right-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-blue-500 shadow-xl w-10 h-10 rounded-full">
+                        <h1 class="mx-auto font-bold text-white">1</h1>
+                    </div>
+                    <div
+                        class="order-1 bg-gray-50 rounded-lg shadow-sm border border-gray-100 w-5/12 px-6 py-4 text-left">
+                        <h3 class="font-bold text-gray-800 text-lg mb-1">Lari Lurus</h3>
+                        <p class="text-sm leading-snug text-gray-600">Mempraktikkan gerak dasar lari lurus secara
+                            mandiri.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="mb-8 flex justify-between flex-row-reverse items-center w-full left-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-yellow-500 shadow-xl w-10 h-10 rounded-full">
+                        <h1 class="mx-auto font-bold text-white">2</h1>
+                    </div>
+                    <div
+                        class="order-1 bg-gray-50 rounded-lg shadow-sm border border-gray-100 w-5/12 px-6 py-4 text-right">
+                        <h3 class="font-bold text-gray-800 text-lg mb-1">Lompat Dasar</h3>
+                        <p class="text-sm leading-snug text-gray-600">Melakukan gerak dasar lompat di tempat dan ke
+                            berbagai arah.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="mb-8 flex justify-between items-center w-full right-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-green-500 shadow-xl w-10 h-10 rounded-full">
+                        <h1 class="mx-auto font-bold text-white">3</h1>
+                    </div>
+                    <div
+                        class="order-1 bg-gray-50 rounded-lg shadow-sm border border-gray-100 w-5/12 px-6 py-4 text-left">
+                        <h3 class="font-bold text-gray-800 text-lg mb-1">Kombinasi Lari & Lompat</h3>
+                        <p class="text-sm leading-snug text-gray-600">Kombinasi gerak lari cepat dan lompat melewati
+                            rintangan berurutan.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="mb-8 flex justify-between flex-row-reverse items-center w-full left-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-purple-500 shadow-xl w-10 h-10 rounded-full">
+                        <h1 class="mx-auto text-white font-bold">4</h1>
+                    </div>
+                    <div
+                        class="order-1 bg-gray-50 rounded-lg shadow-sm border border-gray-100 w-5/12 px-6 py-4 text-right">
+                        <h3 class="font-bold text-gray-800 text-lg mb-1">Lompat Terarah & Mendarat</h3>
+                        <p class="text-sm leading-snug text-gray-600">Gerak lompat dari satu titik ke titik lain dan
+                            mendarat dengan seimbang. (Bermuara pada TP 2)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section D: Kegiatan Pembelajaran (Interactive Game UI) -->
+    <section id="kegiatan" class="py-16 bg-blue-900 text-white relative overflow-hidden">
+        <!-- Background Decor -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1" />
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-10">
+                <span
+                    class="inline-block py-1 px-3 rounded-full bg-blue-800 text-blue-200 text-xs font-bold tracking-wider mb-2 border border-blue-700">GAME
+                    BASED LEARNING</span>
+                <h2 class="text-3xl font-black text-white mb-2">D. Kegiatan Pembelajaran</h2>
+                <h3 class="text-xl text-blue-300 font-semibold italic">Tema Misi: "Petualangan Mengantar Paket Rahasia"
+                </h3>
+            </div>
+
+            <!-- Interactive Tabs -->
+            <div class="bg-white text-gray-800 rounded-2xl shadow-2xl overflow-hidden">
+                <div class="flex flex-wrap border-b border-gray-200">
+                    <button onclick="showTab('tab1')" id="btn-tab1"
+                        class="flex-1 py-4 px-4 font-bold text-center tab-active transition-colors flex flex-col items-center justify-center">
+                        <i data-lucide="sun" class="w-5 h-5 mb-1"></i>
+                        1. Pemanasan
+                    </button>
+                    <button onclick="showTab('tab2')" id="btn-tab2"
+                        class="flex-1 py-4 px-4 font-bold text-center tab-inactive transition-colors flex flex-col items-center justify-center border-l border-gray-200">
+                        <i data-lucide="zap" class="w-5 h-5 mb-1"></i>
+                        2. Misi 1
+                    </button>
+                    <button onclick="showTab('tab3')" id="btn-tab3"
+                        class="flex-1 py-4 px-4 font-bold text-center tab-inactive transition-colors flex flex-col items-center justify-center border-l border-gray-200">
+                        <i data-lucide="map" class="w-5 h-5 mb-1"></i>
+                        3. Misi 2
+                    </button>
+                    <button onclick="showTab('tab4')" id="btn-tab4"
+                        class="flex-1 py-4 px-4 font-bold text-center tab-inactive transition-colors flex flex-col items-center justify-center border-l border-gray-200">
+                        <i data-lucide="award" class="w-5 h-5 mb-1"></i>
+                        4. Pendinginan
+                    </button>
+                </div>
+
+                <div class="p-8 min-h-[400px]">
+                    <!-- Content Tab 1 -->
+                    <div id="tab1" class="block animate-fade-in">
+                        <h3 class="text-2xl font-bold text-green-600 mb-2">Pemanasan "Persiapan Kurir"</h3>
+                        <p class="text-gray-500 font-semibold mb-6">Pengenalan Gerak Dasar</p>
+                        <div class="flex flex-col md:flex-row gap-6 items-center">
+                            <div class="md:w-1/2">
+                                <p class="text-lg leading-relaxed text-gray-700">
+                                    Berlari kecil keliling lapangan dan melakukan lompat-lompat di tempat. Guru
+                                    menjelaskan misi hari ini: <strong>Mengantar paket rahasia melewati berbagai
+                                        rintangan alam!</strong>
+                                </p>
+                                <div class="mt-6 bg-blue-50 p-4 rounded-lg border border-blue-100">
+                                    <p class="text-sm font-bold text-blue-800"><i data-lucide="info"
+                                            class="inline w-4 h-4 mr-1"></i> Tips Guru:</p>
+                                    <p class="text-sm text-blue-600 mt-1">Gunakan intonasi suara yang semangat layaknya
+                                        komandan misi untuk membangkitkan imajinasi anak-anak.</p>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2 flex justify-center">
+                                <div
+                                    class="w-48 h-48 bg-gray-100 rounded-full flex items-center justify-center border-4 border-dashed border-gray-300">
+                                    <i data-lucide="users" class="w-20 h-20 text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Tab 2 -->
+                    <div id="tab2" class="hidden animate-fade-in">
+                        <h3 class="text-2xl font-bold text-orange-600 mb-2">Misi Pertama: "Rintangan Kurir Kilat"</h3>
+                        <p class="text-gray-500 font-semibold mb-6">Fokus: Kecepatan & Tolakan Lompat</p>
+                        <div class="flex flex-col lg:flex-row gap-8 items-center">
+                            <div class="lg:w-1/2">
+                                <p class="text-lg leading-relaxed text-gray-700 mb-4">
+                                    Siswa memegang gulungan koran/kertas (sebagai ilustrasi paket), berlari sprint, lalu
+                                    melompati jejeran rintangan (kardus bekas, botol minum, atau cone) tanpa menjatuhkan
+                                    paket.
+                                </p>
+                                <p class="bg-orange-50 p-3 rounded text-orange-800 font-medium text-sm">
+                                    Permainan ini melatih transisi dari lari cepat ke lompatan bertenaga.
+                                </p>
+                            </div>
+                            <div
+                                class="lg:w-1/2 w-full bg-orange-100 rounded-xl p-4 flex justify-center relative shadow-inner">
+                                <span
+                                    class="absolute top-2 left-3 text-xs font-bold text-orange-800 opacity-50">Ilustrasi:
+                                    Rintangan Kurir Kilat</span>
+                                <!-- Custom SVG Illustration: Kurir Kilat -->
+                                <svg width="100%" height="250" viewBox="0 0 500 250" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="500" height="250" rx="12" fill="#fff7ed" />
+                                    <!-- Ground -->
+                                    <rect x="0" y="180" width="500" height="70" fill="#a3e635" />
+                                    <rect x="0" y="180" width="500" height="10" fill="#84cc16" />
+
+                                    <!-- Obstacles (Boxes) -->
+                                    <rect x="200" y="140" width="40" height="40" fill="#d97706" rx="4" />
+                                    <rect x="205" y="145" width="30" height="30" fill="#f59e0b" rx="2" />
+
+                                    <rect x="350" y="140" width="40" height="40" fill="#d97706" rx="4" />
+                                    <rect x="355" y="145" width="30" height="30" fill="#f59e0b" rx="2" />
+
+                                    <!-- Teacher (Left side background) -->
+                                    <circle cx="50" cy="110" r="15" fill="#fca5a5" />
+                                    <rect x="40" y="125" width="20" height="40" fill="#ef4444" rx="5" />
+                                    <path d="M50 145L40 180" stroke="#1f2937" stroke-width="6" stroke-linecap="round" />
+                                    <path d="M50 145L60 180" stroke="#1f2937" stroke-width="6" stroke-linecap="round" />
+                                    <!-- Whistle lines -->
+                                    <path d="M65 110 L80 100 M65 115 L85 115 M65 120 L80 130" stroke="#ef4444"
+                                        stroke-width="2" stroke-linecap="round" />
+
+                                    <!-- Student Jumping (Center) -->
+                                    <circle cx="220" cy="60" r="20" fill="#fcd34d" /> <!-- Head -->
+                                    <path d="M220 80 V120" stroke="#3b82f6" stroke-width="14" stroke-linecap="round" />
+                                    <!-- Body -->
+                                    <path d="M220 90 L180 80" stroke="#3b82f6" stroke-width="10"
+                                        stroke-linecap="round" /> <!-- Arm Back -->
+                                    <path d="M220 90 L260 80" stroke="#3b82f6" stroke-width="10"
+                                        stroke-linecap="round" /> <!-- Arm Front -->
+                                    <!-- Legs jumping -->
+                                    <path d="M220 120 L190 140" stroke="#3b82f6" stroke-width="12"
+                                        stroke-linecap="round" />
+                                    <path d="M220 120 L250 130" stroke="#3b82f6" stroke-width="12"
+                                        stroke-linecap="round" />
+
+                                    <!-- Package -->
+                                    <rect x="250" y="65" width="30" height="15" fill="#a8a29e" rx="3"
+                                        transform="rotate(15 250 65)" />
+
+                                    <!-- Motion Lines -->
+                                    <path d="M150 90 Q 180 50 210 60" stroke="#94a3b8" stroke-width="3"
+                                        stroke-linecap="round" stroke-dasharray="6 6" fill="none" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Tab 3 -->
+                    <div id="tab3" class="hidden animate-fade-in">
+                        <h3 class="text-2xl font-bold text-blue-600 mb-2">Misi Kedua: "Pulau Berpindah"</h3>
+                        <p class="text-gray-500 font-semibold mb-6">Fokus: Ketepatan & Keseimbangan</p>
+                        <div class="flex flex-col lg:flex-row gap-8 items-center">
+                            <div class="lg:w-1/2">
+                                <p class="text-lg leading-relaxed text-gray-700 mb-4">
+                                    Setelah melewati rintangan, siswa sampai di "lautan". Mereka harus melompat ke dalam
+                                    bangun datar yang digambar di lapangan sesuai instruksi guru untuk mengantar paket
+                                    ke pulau seberang.
+                                </p>
+                                <p class="bg-blue-50 p-3 rounded text-blue-800 font-medium text-sm">
+                                    Tujuannya melatih kontrol tubuh, pendaratan yang aman, dan keseimbangan agar tidak
+                                    "jatuh ke air".
+                                </p>
+                            </div>
+                            <div
+                                class="lg:w-1/2 w-full bg-blue-100 rounded-xl p-4 flex justify-center relative shadow-inner">
+                                <span
+                                    class="absolute top-2 left-3 text-xs font-bold text-blue-800 opacity-50">Ilustrasi:
+                                    Batas Pulau Berpindah</span>
+                                <!-- Custom SVG Illustration: Pulau Berpindah -->
+                                <svg width="100%" height="250" viewBox="0 0 500 250" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="500" height="250" rx="12" fill="#e0f2fe" />
+
+                                    <!-- Water background -->
+                                    <path
+                                        d="M0 160 Q 50 140 100 160 T 200 160 T 300 160 T 400 160 T 500 160 V 250 H 0 Z"
+                                        fill="#7dd3fc" />
+                                    <path
+                                        d="M0 180 Q 50 160 100 180 T 200 180 T 300 180 T 400 180 T 500 180 V 250 H 0 Z"
+                                        fill="#38bdf8" />
+
+                                    <!-- Islands (Shapes on ground) -->
+                                    <!-- Circle Island -->
+                                    <ellipse cx="120" cy="200" rx="50" ry="20" fill="#bef264" />
+                                    <ellipse cx="120" cy="195" rx="45" ry="15" fill="#a3e635" />
+
+                                    <!-- Square Island -->
+                                    <path d="M220 200 L 260 180 L 320 200 L 280 220 Z" fill="#bef264" />
+                                    <path d="M230 198 L 260 185 L 310 198 L 280 210 Z" fill="#a3e635" />
+
+                                    <!-- Triangle Island -->
+                                    <path d="M380 220 L 410 170 L 460 210 Z" fill="#bef264" />
+                                    <path d="M390 215 L 410 180 L 445 208 Z" fill="#a3e635" />
+
+                                    <!-- Student Landing (Center) -->
+                                    <circle cx="270" cy="110" r="18" fill="#fcd34d" /> <!-- Head -->
+                                    <path d="M270 128 V160" stroke="#a855f7" stroke-width="14" stroke-linecap="round" />
+                                    <!-- Body -->
+                                    <!-- Arms out for balance -->
+                                    <path d="M270 135 L220 125" stroke="#a855f7" stroke-width="10"
+                                        stroke-linecap="round" />
+                                    <path d="M270 135 L320 125" stroke="#a855f7" stroke-width="10"
+                                        stroke-linecap="round" />
+                                    <!-- Legs landing with knees bent -->
+                                    <path d="M270 160 L250 185 L260 195" stroke="#a855f7" stroke-width="12"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M270 160 L290 185 L280 195" stroke="#a855f7" stroke-width="12"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+
+                                    <!-- Package -->
+                                    <rect x="315" y="110" width="25" height="12" fill="#a8a29e" rx="3"
+                                        transform="rotate(-20 315 110)" />
+
+                                    <!-- Jump Arc -->
+                                    <path d="M120 190 Q 190 80 260 180" stroke="#ffffff" stroke-width="3"
+                                        stroke-linecap="round" stroke-dasharray="8 8" fill="none" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Tab 4 -->
+                    <div id="tab4" class="hidden animate-fade-in">
+                        <h3 class="text-2xl font-bold text-teal-600 mb-2">Pendinginan "Misi Selesai"</h3>
+                        <p class="text-gray-500 font-semibold mb-6">Evaluasi dan Apresiasi</p>
+                        <div class="flex flex-col md:flex-row gap-6 items-center">
+                            <div class="md:w-1/2">
+                                <p class="text-lg leading-relaxed text-gray-700">
+                                    Peregangan ringan, bernapas dalam untuk memulihkan detak jantung.
+                                </p>
+                                <p class="text-lg leading-relaxed text-gray-700 mt-4">
+                                    Guru memberikan apresiasi karena <strong class="text-teal-700">semua paket berhasil
+                                        diantar dengan selamat</strong> oleh para kurir cilik yang hebat!
+                                </p>
+                            </div>
+                            <div class="md:w-1/2 flex justify-center">
+                                <i data-lucide="medal" class="w-32 h-32 text-yellow-500 animate-bounce-slow"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section E: Alat & Media -->
+    <section id="media" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-black text-gray-900 text-center mb-4">E. Alat dan Media Pembelajaran</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Modifikasi alat yang ramah lingkungan, minim biaya, namun tetap aman dan mendukung ketercapaian tujuan
+                pembelajaran.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Alat 1 -->
+                <div
+                    class="border border-gray-200 rounded-xl p-6 text-center hover:border-green-400 hover:shadow-lg transition-all">
+                    <div class="bg-gray-100 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="package" class="text-gray-600 w-10 h-10"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">"Paket Rahasia"</h3>
+                    <p class="text-sm text-gray-600">Gulungan koran/kertas bekas dilakban. Ringan & aman digenggam saat
+                        lari.</p>
+                </div>
+
+                <!-- Alat 2 -->
+                <div
+                    class="border border-gray-200 rounded-xl p-6 text-center hover:border-orange-400 hover:shadow-lg transition-all">
+                    <div class="bg-orange-50 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="triangle-alert" class="text-orange-500 w-10 h-10"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">Rintangan Kurir</h3>
+                    <p class="text-sm text-gray-600">Kardus bekas kecil, botol plastik, atau cone plastik untuk
+                        rintangan lompat.</p>
+                </div>
+
+                <!-- Alat 3 -->
+                <div
+                    class="border border-gray-200 rounded-xl p-6 text-center hover:border-blue-400 hover:shadow-lg transition-all">
+                    <div class="bg-blue-50 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="shapes" class="text-blue-500 w-10 h-10"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">Batas Pulau</h3>
+                    <p class="text-sm text-gray-600">Kapur tulis/ranting untuk menggambar area mendarat, atau potongan
+                        kardus.</p>
+                </div>
+
+                <!-- Alat 4 -->
+                <div
+                    class="border border-gray-200 rounded-xl p-6 text-center hover:border-red-400 hover:shadow-lg transition-all">
+                    <div class="bg-red-50 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="mic" class="text-red-500 w-10 h-10"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 mb-2">Media Audio-Verbal</h3>
+                    <p class="text-sm text-gray-600">Peluit untuk aba-aba, dan narasi cerita dramatis guru untuk
+                        imajinasi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center">
+        <p>&copy; 2026 Modul Interaktif PJOK Kurikulum Merdeka Fase A.</p>
+        <p class="text-sm mt-2">Didesain khusus untuk pembelajaran yang menyenangkan.</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Tab Logic for Kegiatan Pembelajaran
+        function showTab(tabId) {
+            // Hide all tabs
+            const tabs = ['tab1', 'tab2', 'tab3', 'tab4'];
+            tabs.forEach(t => {
+                document.getElementById(t).classList.add('hidden');
+                document.getElementById(t).classList.remove('block');
+            });
+
+            // Reset all buttons style
+            const btns = ['btn-tab1', 'btn-tab2', 'btn-tab3', 'btn-tab4'];
+            btns.forEach(b => {
+                const el = document.getElementById(b);
+                el.classList.remove('tab-active');
+                el.classList.add('tab-inactive');
+            });
+
+            // Show selected tab
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(tabId).classList.add('block');
+
+            // Set active button style
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('tab-inactive');
+            activeBtn.classList.add('tab-active');
+        }
+    </script>
+</body>
+
+</html>
